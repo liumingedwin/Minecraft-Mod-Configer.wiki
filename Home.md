@@ -5,7 +5,6 @@
 
 您需要使用`Node.js`在`mods`文件夹编写项目源代码，像这样
 ```javascript
-var inter;
 module.exports.onmessage=function(choise,message,conn){
 /*
 choise:create/text
@@ -27,10 +26,10 @@ var inter;
 module.exports.onmessage=function(choise,message,conn){
 	if(choise=="create")
 	{
-		var inter=setInterval(function(){
+		inter=setInterval(function(){
 			var time1 = new Date().format("yyyy-MM-dd HH:mm:ss");
 			conn.sendcommand(`/title @a actionbar 时间：${time1}`);
-		});
+		},2000);
 		return true;
 	}
 	else{
